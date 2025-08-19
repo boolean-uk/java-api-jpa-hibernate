@@ -1,34 +1,56 @@
 package com.booleanuk.api.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.util.Objects;
 
+
 @Entity
+@Table(name="users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column
     private String email;
+
+    @Column
     private String firstName;
+
+    @Column
+    private String lastName;
+
+    @Column
+    private String username;
+
+    @Column
+    private String phone;
+
+    @Column
     private Boolean isActive;
 
-    public User(Integer id, String email, String firstName, Boolean isActive) {
+
+    public User(Integer id, String email, String firstName, String lastName, String username, String phone, Boolean isActive) {
         this.id = id;
         this.email = email;
         this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.phone = phone;
         this.isActive = isActive;
     }
 
-    public User(String email, String firstName) {
+    public User(String email, String firstName, String lastName, String username, String phone) {
         this.email = email;
         this.firstName = firstName;
+        this.lastName = lastName;
+        this.username = username;
+        this.phone = phone;
         this.isActive = false;
     }
+
+    public User(){}
 
     public Integer getId() {
         return id;
@@ -52,6 +74,30 @@ public class User {
 
     public void setFirstName(String firstName) {
         this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public Boolean getActive() {
